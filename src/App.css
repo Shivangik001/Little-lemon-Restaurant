@@ -1,32 +1,310 @@
+/* ============================
+   Global Styles
+============================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Karla", sans-serif;
+  background-color: #ffffff;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* Typography */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+p {
+  font-size: 1rem;
+  color: #495e57;
+}
+
+button {
+  background-color: #f4ce14;
+  color: #333;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #495e57;
+  color: white;
+}
+
+/* Containers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ============================
+   Navigation
+============================ */
+nav {
+  background: #495e57;
+  padding: 1rem 2rem;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #f4ce14;
+}
+
+/* ============================
+   Hero Section
+============================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  background-color: #495e57;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #f4ce14;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* ============================
+   Specials Section
+============================ */
 .specials {
+  padding: 4rem 2rem;
   text-align: center;
-  padding: 2rem;
 }
 
 .specials-list {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
 .special-card {
-  width: 250px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 1rem;
-  background: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: #edefee;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
 }
 
-.special-img {
+.special-card:hover {
+  transform: translateY(-5px);
+}
+
+.special-card img {
   width: 100%;
-  height: 150px;
+  height: 180px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.special-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .price {
   font-weight: bold;
+  color: #ee9972;
+  margin-bottom: 1rem;
+}
+
+/* ============================
+   Testimonials Section
+============================ */
+.testimonials {
+  padding: 4rem 2rem;
+  background-color: #edefee;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
   color: #333;
+}
+
+.testimonials-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  max-width: 280px;
+  text-align: center;
+}
+
+.testimonial-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.stars {
+  color: #f4ce14;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+/* ============================
+   About (Chicago) Section
+============================ */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 4rem 2rem;
+}
+
+.about h2 {
+  color: #495e57;
+  font-size: 2rem;
+}
+
+.about h3 {
+  color: #f4ce14;
+  margin-bottom: 1rem;
+}
+
+.about p {
+  max-width: 500px;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ============================
+   Footer
+============================ */
+footer {
+  background: #495e57;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+footer p {
+  margin-bottom: 1rem;
+}
+
+footer ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+footer a {
+  color: #f4ce14;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: white;
+}
+
+/* ============================
+   Responsive Styles
+============================ */
+@media (max-width: 992px) {
+  .hero, .about {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero img, .about img {
+    margin-top: 2rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .specials-list,
+  .testimonials-list {
+    grid-template-columns: 1fr;
+  }
 }
