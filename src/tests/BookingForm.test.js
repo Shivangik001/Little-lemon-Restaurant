@@ -1,60 +1,147 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import React from "react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import BookingForm from "../BookingForm";
 
-describe("BookingForm", () => {
-  const mockSubmitForm = jest.fn();
+describe("BookingForm validation", () => {
   const mockDispatch = jest.fn();
-  const availableTimes = ["17:00", "18:00", "19:00"];
+  const mockSubmitForm = jest.fn(() => true);
 
-  test("renders booking form fields", () => {
-    render(
+  const setup = (props = {}) => {
+    return render(
       <BookingForm
-        availableTimes={availableTimes}
+        availableTimes={["17:00", "18:00"]}
         dispatch={mockDispatch}
         submitForm={mockSubmitForm}
+        {...props}
       />
     );
+  };
 
-    expect(screen.getByLabelText(/Choose date/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Choose time/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Number of guests/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Occasion/i)).toBeInTheDocument();
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  test("submits form with correct data", () => {
-    render(
-      <BookingForm
-        availableTimes={availableTimes}
-        dispatch={mockDispatch}
-        submitForm={mockSubmitForm}
-      />
-    );
+  // ------------------------
+  // Step 1: HTML5 attributes
+  // ------------------------
+  test("date input has required and min attributes", () => {
+    setup();
+    const dateInput = screen.getByLabelText(/choose date/i);
+    expect(dateInput).toHaveAttribute("required");
+    expect(dateInput).toHaveAttribute("min"); // min = today’s date
+  });
 
-    fireEvent.change(screen.getByLabelText(/Choose date/i), {
-      target: { value: "2025-09-30" },
+  test("time select has required attribute", () => {
+    setup();
+    const timeSelect = screen.getByLabelText(/choose time/i);
+    expect(timeSelect).toHaveAttribute("required");
+  });
+
+  test("guests input has required, min=1 and max=10 attributes", () => {
+    setup();
+    const guestsInput = screen.getByLabelText(/number of guests/i);
+    expect(guestsInput).toHaveAttribute("required");
+    expect(guestsInput).toHaveAttribute("min", "1");
+    expect(guestsInput).toHaveAttribute("max", "10");
+  });
+
+  // ------------------------
+  // Step 2: JS validation
+  // ------------------------
+  test("shows error if date is empty and touched", async () => {
+    setup();
+    const dateInput = screen.getByLabelText(/choose date/i);
+
+    fireEvent.blur(dateInput); // mark as touched without entering
+    await waitFor(() => {
+      expect(screen.getByText(/please choose a date/i)).toBeInTheDocument();
     });
+  });
 
-    fireEvent.change(screen.getByLabelText(/Choose time/i), {
-      target: { value: "18:00" },
+  test("shows error if guests < 1", async () => {
+    setup();
+    const guestsInput = screen.getByLabelText(/number of guests/i);
+
+    fireEvent.change(guestsInput, { target: { value: "0" } });
+    fireEvent.blur(guestsInput);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/at least one guest is required/i)
+      ).toBeInTheDocument();
     });
+  });
 
-    fireEvent.change(screen.getByLabelText(/Number of guests/i), {
-      target: { value: "3" },
+  test("shows error if guests > 10", async () => {
+    setup();
+    const guestsInput = screen.getByLabelText(/number of guests/i);
+
+    fireEvent.change(guestsInput, { target: { value: "15" } });
+    fireEvent.blur(guestsInput);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/maximum 10 guests are allowed/i)
+      ).toBeInTheDocument();
     });
+  });
 
-    fireEvent.change(screen.getByLabelText(/Occasion/i), {
-      target: { value: "Birthday" },
+  test("disables submit button when form is invalid", () => {
+    setup();
+    const submitButton = screen.getByRole("button", {
+      name: /confirm booking/i,
     });
+    expect(submitButton).toBeDisabled();
+  });
 
-   fireEvent.click(screen.getByRole("button", { name: /Confirm Booking/i }));
+  test("enables submit button when form is valid", async () => {
+    setup();
+    const dateInput = screen.getByLabelText(/choose date/i);
+    const timeSelect = screen.getByLabelText(/choose time/i);
+    const guestsInput = screen.getByLabelText(/number of guests/i);
 
-    
+    // fill valid values
+    const todayStr = new Date().toISOString().split("T")[0];
+    fireEvent.change(dateInput, { target: { value: todayStr } });
+    fireEvent.change(timeSelect, { target: { value: "17:00" } });
+    fireEvent.change(guestsInput, { target: { value: "4" } });
 
-    expect(mockSubmitForm).toHaveBeenCalledWith({
-      date: "2025-09-30",
-      time: "18:00",
-      guests: "3",
-      occasion: "Birthday",
+    await waitFor(() => {
+      const submitButton = screen.getByRole("button", {
+        name: /confirm booking/i,
+      });
+      expect(submitButton).toBeEnabled();
+    });
+  });
+
+  // ------------------------
+  // Step 3: Submission
+  // ------------------------
+  test("calls submitForm with correct data when form is valid", async () => {
+    setup();
+    const dateInput = screen.getByLabelText(/choose date/i);
+    const timeSelect = screen.getByLabelText(/choose time/i);
+    const guestsInput = screen.getByLabelText(/number of guests/i);
+    const occasionSelect = screen.getByLabelText(/occasion/i);
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    fireEvent.change(dateInput, { target: { value: todayStr } });
+    fireEvent.change(timeSelect, { target: { value: "17:00" } });
+    fireEvent.change(guestsInput, { target: { value: "3" } });
+    fireEvent.change(occasionSelect, { target: { value: "Anniversary" } });
+
+    const submitButton = screen.getByRole("button", {
+      name: /confirm booking/i,
+    });
+    fireEvent.click(submitButton);
+
+    await waitFor(() => {
+      expect(mockSubmitForm).toHaveBeenCalledWith({
+        date: todayStr,
+        time: "17:00",
+        guests: "3",
+        occasion: "Anniversary",
+      });
     });
   });
 });

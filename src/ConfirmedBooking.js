@@ -5,7 +5,7 @@ import { FaCheckCircle } from "react-icons/fa";
 function ConfirmedBooking() {
   return (
     <div className="confirmed-container">
-      <div className="confirmed-card">
+      <div className="confirmed-card" role="status" aria-label="polite">
         <FaCheckCircle className="confirmed-icon" />
         <h1>Booking Confirmed 🎉</h1>
         <p>

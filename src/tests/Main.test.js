@@ -1,16 +1,22 @@
-import { render } from "@testing-library/react";
+// src/tests/Main.test.js
+import React from "react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Main from "../Main";
 
-test("initializeTimes returns non-empty array", () => {
-  window.fetchAPI = jest.fn(() => ["17:00", "18:00"]);
+describe("Main component", () => {
+  beforeEach(() => {
+    window.fetchAPI = jest.fn(() => ["17:00", "18:00"]);
+  });
 
-  render(
-    <MemoryRouter>
-      <Main />
-    </MemoryRouter>
-  );
+  test("initializeTimes returns non-empty array", () => {
+    render(
+      <MemoryRouter initialEntries={["/booking"]}>
+        <Main />
+      </MemoryRouter>
+    );
 
-  const times = window.fetchAPI(new Date());
-  expect(times.length).toBeGreaterThan(0);
+    const timeSelect = screen.getByLabelText(/choose time/i);
+    expect(timeSelect.options.length).toBeGreaterThan(1);
+  });
 });
