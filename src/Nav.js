@@ -14,7 +14,10 @@ export default function Nav() {
           <a href="#specials">Specials</a>
         </li>
         <li>
-          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+        </li>
+        <li>
+          <a href="#about">About Us</a>
         </li>
       </ul>
     </nav>
