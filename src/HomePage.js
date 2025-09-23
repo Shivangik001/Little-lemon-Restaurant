@@ -8,8 +8,8 @@ export default function HomePage() {
     <>
       <Hero />
       <Specials />
-      <CustomersSay />
       <Chicago />
+      <CustomersSay />
     </>
   );
 }

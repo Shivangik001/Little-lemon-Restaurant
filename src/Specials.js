@@ -4,21 +4,21 @@ const specialsData = [
     title: "Greek Salad",
     price: "$12.99",
     description: "Crispy lettuce, peppers, olives and feta cheese.",
-    image: "/images/greek-salad.jpg",
+    image: "/images/greek salad.jpg",
   },
   {
     id: 2,
     title: "Bruschetta",
     price: "$5.99",
     description: "Grilled bread with garlic, tomatoes, olive oil.",
-    image: "/images/bruschetta.jpg",
+    image: "/images/bruchetta.svg",
   },
   {
     id: 3,
     title: "Lemon Dessert",
     price: "$4.99",
     description: "Authentic lemon dessert straight from grandma’s recipe.",
-    image: "/images/lemon-dessert.jpg",
+    image: "/images/lemon dessert.jpg",
   },
 ];
 
